@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234417-99AA-CobucciTavakoliOddGHZTenSettingWitness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the basis vectors and the list of nine basis-index triples from (V1) by\n$$\n|e_l^{(j)}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega^{m(l+jm)}|m\\rangle.\n$$\n\n$$\n\\begin{aligned}\nL_d=[&(0,0,0),(1,1,d-2),(d-1,d-1,2),\\\\\n     &(0,1,d-1),(1,0,d-1),(0,d-1,1),\\\\\n     &(1,d-1,0),(d-1,0,1),(d-1,1,0)].\n\\end{aligned}\n$$\nFor the degenerate case $d=1$, the expression $d-2$ is taken as zero, which has the same phase as any integer in that dimension. Define the witness operator of (V2) by\n$$\n\\begin{aligned}\n\\mathcal W_d={}&3\\sum_{l=0}^{d-1}(|l\\rangle\\langle l|)^{\\otimes3}\\\\\n&+\\sum_{(j_1,j_2,j_3)\\in L_d}\n \\sum_{\\substack{0\\le l_1,l_2,l_3<d\\\\l_1+l_2+l_3\\equiv0\\pmod d}}\n \\bigotimes_{k=1}^3 |e_{l_k}^{(j_k)}\\rangle\\langle e_{l_k}^{(j_k)}|.\n\\end{aligned}\n$$\nUse the GHZ vector, fidelity and witness expectation\n$$\n|\\mathrm{ghz}_{3,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{l=0}^{d-1}|l,l,l\\rangle.\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)=\\langle\\mathrm{ghz}_{3,d}|\\rho|\\mathrm{ghz}_{3,d}\\rangle.\n$$\n\n$$\nW_d(\\rho)=\\operatorname{tr}(\\mathcal W_d\\rho).\n$$\nDefine the genuine multipartite entanglement dimension $D_{\\mathrm{GME}}(\\rho)$ as the least natural number $r$ for which there are decompositions\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\nwith unit vectors $\\psi_{ka}$ having Schmidt rank at most $r$ across the bipartition separating party $k$ from the other two. This is Definition 1 of the paper for three parties, since each $\\sigma_k$ then has Schmidt number at most $r$ across its associated cut.\n\nProve the conjectured inequalities (V3) and (V4) for every odd $d$ and every density state $\\rho$:\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$\nThe universal fidelity inequality (V4) is the density-state form of the conjectured operator comparison (V5):\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+          "title": "Cobucci–Tavakoli conjecture on the ten-setting Greenberger–Horne–Zeilinger (GHZ) witness in odd dimensions",
+          "value": "The conjecture gives a fidelity certificate and a genuine three-party Schmidt-dimension bound from ten product-measurement settings, uniformly over odd local dimensions, including composite dimensions."
+        },
+        "zh": {
+          "statement": "按式 (V1) 定义基向量和九个基指标三元组组成的列表：\n$$\n|e_l^{(j)}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega^{m(l+jm)}|m\\rangle.\n$$\n\n$$\n\\begin{aligned}\nL_d=[&(0,0,0),(1,1,d-2),(d-1,d-1,2),\\\\\n     &(0,1,d-1),(1,0,d-1),(0,d-1,1),\\\\\n     &(1,d-1,0),(d-1,0,1),(d-1,1,0)].\n\\end{aligned}\n$$\n在退化情形 $d=1$ 中，$d-2$ 取零，该维数下任意整数对应的相位均相同。按式 (V2) 定义见证算符：\n$$\n\\begin{aligned}\n\\mathcal W_d={}&3\\sum_{l=0}^{d-1}(|l\\rangle\\langle l|)^{\\otimes3}\\\\\n&+\\sum_{(j_1,j_2,j_3)\\in L_d}\n \\sum_{\\substack{0\\le l_1,l_2,l_3<d\\\\l_1+l_2+l_3\\equiv0\\pmod d}}\n \\bigotimes_{k=1}^3 |e_{l_k}^{(j_k)}\\rangle\\langle e_{l_k}^{(j_k)}|.\n\\end{aligned}\n$$\n定义 GHZ 向量、保真度及见证期望：\n$$\n|\\mathrm{ghz}_{3,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{l=0}^{d-1}|l,l,l\\rangle.\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)=\\langle\\mathrm{ghz}_{3,d}|\\rho|\\mathrm{ghz}_{3,d}\\rangle.\n$$\n\n$$\nW_d(\\rho)=\\operatorname{tr}(\\mathcal W_d\\rho).\n$$\n真正多体纠缠维数 $D_{\\mathrm{GME}}(\\rho)$ 定义为使下列分解存在的最小自然数 $r$：\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\n其中每个 $\\psi_{ka}$ 都是单位向量，且在第 $k$ 个粒子与另外两个粒子组成的二分划分下施密特秩至多为 $r$。这就是论文定义 1 在三粒子情形下的表述，因为每个 $\\sigma_k$ 在相应二分划分下的施密特数至多为 $r$。\n\n证明对每个正奇数 $d$ 和任意密度态 $\\rho$，猜想中的式 (V3) 与 (V4) 同时成立：\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$\n全称保真度不等式 (V4) 是猜想中的算符序不等式 (V5) 的密度态表述：\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+          "title": "Cobucci–Tavakoli 奇数维格林伯格–霍恩–蔡林格（GHZ）态十设置见证猜想",
+          "value": "该猜想以十种全局乘积测量设置给出保真度证书和真正三体施密特维数界，适用于所有正奇数局部维数，包括合数维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriele Cobucci",
+          "Armin Tavakoli"
+        ],
+        "locator": "Supplementary Material V, “Three-partite witness for odd-dimensional GHZ states”, printed and PDF p. 22, Eqs. (V1)–(V5), especially the paragraph beginning “We have shown this explicitly for odd d ≤ 17 and conjecture it to hold for odd d in general.”",
+        "path": "README.md",
+        "prior_credit": "Cobucci and Tavakoli explicitly verify (V3)–(V5) through odd dimension 17 in SM V and conjecture the extension to every odd local dimension. TrureTuring records a proof of the general (V3) and (V4) claim at the cited fixed declaration. The universal density-state inequality (V4) expresses (V5) in expectation form.",
+        "revision": "7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
+        "sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77"
+      },
+      "state": "preparing",
+      "target_digest": "4dc882c3fdec5fef06c6d07e42dbea67183f1cb4655df085e85b7a3deaa21445"
+    }
+  }
 }
