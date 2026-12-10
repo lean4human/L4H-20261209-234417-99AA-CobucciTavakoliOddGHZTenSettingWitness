@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the basis vectors and the list of nine basis-index triples from (V1) by\n$$\n|e_l^{(j)}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega^{m(l+jm)}|m\\rangle.\n$$\n\n$$\n\\begin{aligned}\nL_d=[&(0,0,0),(1,1,d-2),(d-1,d-1,2),\\\\\n     &(0,1,d-1),(1,0,d-1),(0,d-1,1),\\\\\n     &(1,d-1,0),(d-1,0,1),(d-1,1,0)].\n\\end{aligned}\n$$",
+      "id": "V1-basis-tuples",
+      "lean_fragment": "/-- The basis vector `|e_l^{(j)}⟩ = d^{-1/2} Σ_m ω^{m(l+jm)} |m⟩`. -/\nnoncomputable def CTOddGhz.basisVec (d j l : ℕ) : Fin d → ℂ :=\n  fun m => (1 / Real.sqrt d : ℂ) * CTOddGhz.windowRoot d ^ ((m : ℕ) * (l + j * (m : ℕ)))\n/-- The basis-index tuples `L`, Eq. (V1). -/\ndef CTOddGhz.tuples (d : ℕ) : List (ℕ × ℕ × ℕ) :=\n  [(0, 0, 0), (1, 1, d - 2), (d - 1, d - 1, 2), (0, 1, d - 1), (1, 0, d - 1),\n    (0, d - 1, 1), (1, d - 1, 0), (d - 1, 0, 1), (d - 1, 1, 0)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the degenerate case $d=1$, the expression $d-2$ is taken as zero, which has the same phase as any integer in that dimension. Define the witness operator of (V2) by\n$$\n\\begin{aligned}\n\\mathcal W_d={}&3\\sum_{l=0}^{d-1}(|l\\rangle\\langle l|)^{\\otimes3}\\\\\n&+\\sum_{(j_1,j_2,j_3)\\in L_d}\n \\sum_{\\substack{0\\le l_1,l_2,l_3<d\\\\l_1+l_2+l_3\\equiv0\\pmod d}}\n \\bigotimes_{k=1}^3 |e_{l_k}^{(j_k)}\\rangle\\langle e_{l_k}^{(j_k)}|.\n\\end{aligned}\n$$",
+      "id": "V2-witness",
+      "lean_fragment": "/-- The witness operator `𝒲_d`, Eq. (V2). -/\nnoncomputable def CTOddGhz.witness (d : ℕ) : Matrix (Fin d × Fin d × Fin d) (Fin d × Fin d × Fin d) ℂ :=\n  (3 : ℂ) • ∑ l : Fin d,\n      CTOddGhz.rankOneDensity (Pi.single l 1) ⊗ₖ (CTOddGhz.rankOneDensity (Pi.single l 1) ⊗ₖ CTOddGhz.rankOneDensity (Pi.single l 1)) +\n    ((CTOddGhz.tuples d).map fun j =>\n      ∑ l ∈ (Finset.univ : Finset (Fin d × Fin d × Fin d)).filter\n          (fun l => ((l.1 : ℕ) + (l.2.1 : ℕ) + (l.2.2 : ℕ)) % d = 0),\n        CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.1 l.1) ⊗ₖ\n          (CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.2.1 l.2.1) ⊗ₖ CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.2.2 l.2.2))).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the GHZ vector, fidelity and witness expectation\n$$\n|\\mathrm{ghz}_{3,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{l=0}^{d-1}|l,l,l\\rangle.\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)=\\langle\\mathrm{ghz}_{3,d}|\\rho|\\mathrm{ghz}_{3,d}\\rangle.\n$$\n\n$$\nW_d(\\rho)=\\operatorname{tr}(\\mathcal W_d\\rho).\n$$",
+      "id": "ghz-fidelity-expectation",
+      "lean_fragment": "/-- The GHZ vector `ghz_{3,d} = d^{-1/2} Σ_i |i⟩^{⊗3}`, Eq. (5). -/\nnoncomputable def CTOddGhz.ghz (d : ℕ) : Fin d × Fin d × Fin d → ℂ :=\n  (1 / Real.sqrt d : ℂ) • ∑ i : Fin d, (Pi.single (i, i, i) 1 : Fin d × Fin d × Fin d → ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the genuine multipartite entanglement dimension $D_{\\mathrm{GME}}(\\rho)$ as the least natural number $r$ for which there are decompositions\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\nwith unit vectors $\\psi_{ka}$ having Schmidt rank at most $r$ across the bipartition separating party $k$ from the other two. This is Definition 1 of the paper for three parties, since each $\\sigma_k$ then has Schmidt number at most $r$ across its associated cut.",
+      "id": "definition-one-gme",
+      "lean_fragment": "/-- Schmidt rank across the bipartition that separates party `k` from the other two. -/\nnoncomputable def CTOddGhz.cutRank {d : ℕ} (k : Fin 3) (ψ : Fin d × Fin d × Fin d → ℂ) : ℕ :=\n  match k with\n  | ⟨0, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (i, j.1, j.2)).rank\n  | ⟨1, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (j.1, i, j.2)).rank\n  | ⟨_, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (j.1, j.2, i)).rank\n/-- `σ` has Schmidt number at most `r` across bipartition `k`. -/\ndef CTOddGhz.SchmidtNumberLE {d : ℕ} (k : Fin 3) (r : ℕ)\n    (σ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ) (ψ : Fin m → Fin d × Fin d × Fin d → ℂ),\n    (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n    (∀ i, CTOddGhz.cutRank k (ψ i) ≤ r) ∧\n    CStarMatrix.ofMatrix.symm σ.1 = ∑ i, ((p i : ℝ) : ℂ) • Matrix.vecMulVec (ψ i) (star (ψ i))\n/-- A decomposition `ρ = Σ_{S|S̄} q_{S|S̄} σ_{S|S̄}` with every `r_{S|S̄} ≤ r`, Eq. (2). -/\ndef CTOddGhz.GMEDecomposable {d : ℕ} (r : ℕ) (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : Prop :=\n  ∃ (q : Fin 3 → ℝ) (σ : Fin 3 → CTOddGhz.DensityState (Fin d × Fin d × Fin d)),\n    (∀ k, 0 ≤ q k) ∧ ∑ k, q k = 1 ∧ (∀ k, CTOddGhz.SchmidtNumberLE k r (σ k)) ∧\n    CStarMatrix.ofMatrix.symm ρ.1 = ∑ k, ((q k : ℝ) : ℂ) • CStarMatrix.ofMatrix.symm (σ k).1\n/-- The GME-dimension `D_GME(ρ)`, Eq. (2). -/\nnoncomputable def CTOddGhz.gmeDim {d : ℕ} (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : ℕ :=\n  sInf {r | CTOddGhz.GMEDecomposable r ρ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjectured inequalities (V3) and (V4) for every odd $d$ and every density state $\\rho$:\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$",
+      "id": "V3-dimension-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d → ∀ ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d),\n    (Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re ≤\n      3 + 9 * (CTOddGhz.gmeDim ρ : ℝ) / d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$",
+      "id": "V4-fidelity-bound",
+      "lean_fragment": "      (star (CTOddGhz.ghz d) ⬝ᵥ (CStarMatrix.ofMatrix.symm ρ.1 *ᵥ CTOddGhz.ghz d)).re ≥\n        ((Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re - 3) / 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The universal fidelity inequality (V4) is the density-state form of the conjectured operator comparison (V5):\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+      "id": "V5-operator-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d → ∀ ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d),\n    (Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re ≤\n      3 + 9 * (CTOddGhz.gmeDim ρ : ℝ) / d ∧\n      (star (CTOddGhz.ghz d) ⬝ᵥ (CStarMatrix.ofMatrix.symm ρ.1 *ᵥ CTOddGhz.ghz d)).re ≥\n        ((Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re - 3) / 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d$ be an odd positive integer and let $\\rho$ range over all density matrices on $(\\mathbb C^d)^{\\otimes 3}$, so $\\rho\\succeq0$ and $\\operatorname{tr}\\rho=1$. Write $\\omega=\\exp(2\\pi i/d)$ and use the computational basis $\\{|l\\rangle:0\\le l<d\\}$. The nine triples in (V1) index measurement settings with multiplicity. The one-dimensional case is interpreted by the same nine labelled summands and is trivial. The dimension need not be prime.",
+      "id": "katex-en",
+      "lean_fragment": "/-- A density state is a positive semidefinite complex matrix of trace one. -/\ndef CTOddGhz.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\n/-- The phase used in the quadratic-phase bases. -/\nnoncomputable def CTOddGhz.windowRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the genuine multipartite entanglement dimension $D_{\\mathrm{GME}}(\\rho)$ as the least natural number $r$ for which there are decompositions\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\nwith unit vectors $\\psi_{ka}$ having Schmidt rank at most $r$ across the bipartition separating party $k$ from the other two. This is Definition 1 of the paper for three parties, since each $\\sigma_k$ then has Schmidt number at most $r$ across its associated cut.\n\nProve the conjectured inequalities (V3) and (V4) for every odd $d$ and every density state $\\rho$:\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$\nThe universal fidelity inequality (V4) is the density-state form of the conjectured operator comparison (V5):\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+      "id": "katex-zh",
+      "lean_fragment": "def CTOddGhz.GMEDecomposable {d : ℕ} (r : ℕ) (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : Prop :=\n  ∃ (q : Fin 3 → ℝ) (σ : Fin 3 → CTOddGhz.DensityState (Fin d × Fin d × Fin d)),\n    (∀ k, 0 ≤ q k) ∧ ∑ k, q k = 1 ∧ (∀ k, CTOddGhz.SchmidtNumberLE k r (σ k)) ∧\n    CStarMatrix.ofMatrix.symm ρ.1 = ∑ k, ((q k : ℝ) : ℂ) • CStarMatrix.ofMatrix.symm (σ k).1\n/-- The GME-dimension `D_GME(ρ)`, Eq. (2). -/\nnoncomputable def CTOddGhz.gmeDim {d : ℕ} (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : ℕ :=\n  sInf {r | CTOddGhz.GMEDecomposable r ρ}\n/-- (V3) and (V4) for every odd local dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d → ∀ ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d),\n    (Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re ≤\n      3 + 9 * (CTOddGhz.gmeDim ρ : ℝ) / d ∧\n      (star (CTOddGhz.ghz d) ⬝ᵥ (CStarMatrix.ofMatrix.symm ρ.1 *ᵥ CTOddGhz.ghz d)).re ≥\n        ((Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re - 3) / 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjectured inequalities (V3) and (V4) for every odd $d$ and every density state $\\rho$:\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$",
+      "id": "independent-open-questions",
+      "lean_fragment": "/-- (V3) and (V4) for every odd local dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d → ∀ ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d),\n    (Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re ≤\n      3 + 9 * (CTOddGhz.gmeDim ρ : ℝ) / d ∧\n      (star (CTOddGhz.ghz d) ⬝ᵥ (CStarMatrix.ofMatrix.symm ρ.1 *ᵥ CTOddGhz.ghz d)).re ≥\n        ((Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re - 3) / 9",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement preserves the nine labelled triples, the quadratic-phase basis, the witness expectation, the GHZ fidelity, and both conjectured inequalities while recording the explicit one-dimensional convention.",
+      "credit": "Gabriele Cobucci and Armin Tavakoli propose the conjecture in Supplementary Material V of their 2024 paper, and the cited fixed TrureTuring declaration supplies the prior formal solution.",
+      "motivation": "The paper proposes a ten-setting witness for genuine three-party entanglement dimension, and the frozen target makes the all-odd-dimensional conjecture a precise proposition suitable for Lean verification.",
+      "statement": "Define the basis vectors and the list of nine basis-index triples from (V1) by\n$$\n|e_l^{(j)}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega^{m(l+jm)}|m\\rangle.\n$$\n\n$$\n\\begin{aligned}\nL_d=[&(0,0,0),(1,1,d-2),(d-1,d-1,2),\\\\\n     &(0,1,d-1),(1,0,d-1),(0,d-1,1),\\\\\n     &(1,d-1,0),(d-1,0,1),(d-1,1,0)].\n\\end{aligned}\n$$\nFor the degenerate case $d=1$, the expression $d-2$ is taken as zero, which has the same phase as any integer in that dimension. Define the witness operator of (V2) by\n$$\n\\begin{aligned}\n\\mathcal W_d={}&3\\sum_{l=0}^{d-1}(|l\\rangle\\langle l|)^{\\otimes3}\\\\\n&+\\sum_{(j_1,j_2,j_3)\\in L_d}\n \\sum_{\\substack{0\\le l_1,l_2,l_3<d\\\\l_1+l_2+l_3\\equiv0\\pmod d}}\n \\bigotimes_{k=1}^3 |e_{l_k}^{(j_k)}\\rangle\\langle e_{l_k}^{(j_k)}|.\n\\end{aligned}\n$$\nUse the GHZ vector, fidelity and witness expectation\n$$\n|\\mathrm{ghz}_{3,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{l=0}^{d-1}|l,l,l\\rangle.\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)=\\langle\\mathrm{ghz}_{3,d}|\\rho|\\mathrm{ghz}_{3,d}\\rangle.\n$$\n\n$$\nW_d(\\rho)=\\operatorname{tr}(\\mathcal W_d\\rho).\n$$\nDefine the genuine multipartite entanglement dimension $D_{\\mathrm{GME}}(\\rho)$ as the least natural number $r$ for which there are decompositions\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\nwith unit vectors $\\psi_{ka}$ having Schmidt rank at most $r$ across the bipartition separating party $k$ from the other two. This is Definition 1 of the paper for three parties, since each $\\sigma_k$ then has Schmidt number at most $r$ across its associated cut.\n\nProve the conjectured inequalities (V3) and (V4) for every odd $d$ and every density state $\\rho$:\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$\nThe universal fidelity inequality (V4) is the density-state form of the conjectured operator comparison (V5):\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+      "title": "Cobucci–Tavakoli conjecture on the ten-setting Greenberger–Horne–Zeilinger (GHZ) witness in odd dimensions"
+    },
+    "zh": {
+      "contribution": "登记题面保留九个带标签的三元组、二次相位基、见证期望、GHZ 保真度和两个猜想不等式，并明确记录一维退化约定。",
+      "credit": "Gabriele Cobucci 与 Armin Tavakoli 在 2024 年论文补充材料 V 提出该猜想。引文所载 TrureTuring 固定声明给出已有形式化解答。",
+      "motivation": "论文提出用十个全局测量设置检测真正三体纠缠维数，冻结题面把所有奇数维猜想写成可由 Lean 核验的精确命题。",
+      "statement": "按式 (V1) 定义基向量和九个基指标三元组组成的列表：\n$$\n|e_l^{(j)}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega^{m(l+jm)}|m\\rangle.\n$$\n\n$$\n\\begin{aligned}\nL_d=[&(0,0,0),(1,1,d-2),(d-1,d-1,2),\\\\\n     &(0,1,d-1),(1,0,d-1),(0,d-1,1),\\\\\n     &(1,d-1,0),(d-1,0,1),(d-1,1,0)].\n\\end{aligned}\n$$\n在退化情形 $d=1$ 中，$d-2$ 取零，该维数下任意整数对应的相位均相同。按式 (V2) 定义见证算符：\n$$\n\\begin{aligned}\n\\mathcal W_d={}&3\\sum_{l=0}^{d-1}(|l\\rangle\\langle l|)^{\\otimes3}\\\\\n&+\\sum_{(j_1,j_2,j_3)\\in L_d}\n \\sum_{\\substack{0\\le l_1,l_2,l_3<d\\\\l_1+l_2+l_3\\equiv0\\pmod d}}\n \\bigotimes_{k=1}^3 |e_{l_k}^{(j_k)}\\rangle\\langle e_{l_k}^{(j_k)}|.\n\\end{aligned}\n$$\n定义 GHZ 向量、保真度及见证期望：\n$$\n|\\mathrm{ghz}_{3,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{l=0}^{d-1}|l,l,l\\rangle.\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)=\\langle\\mathrm{ghz}_{3,d}|\\rho|\\mathrm{ghz}_{3,d}\\rangle.\n$$\n\n$$\nW_d(\\rho)=\\operatorname{tr}(\\mathcal W_d\\rho).\n$$\n真正多体纠缠维数 $D_{\\mathrm{GME}}(\\rho)$ 定义为使下列分解存在的最小自然数 $r$：\n$$\n\\rho=\\sum_{k=1}^3q_k\\sigma_k,\\qquad q_k\\ge0,\\quad\\sum_{k=1}^3q_k=1,\n$$\n\n$$\n\\sigma_k=\\sum_{a=1}^{m_k}p_{ka}|\\psi_{ka}\\rangle\\langle\\psi_{ka}|,\\qquad\np_{ka}\\ge0,\\quad\\sum_{a=1}^{m_k}p_{ka}=1.\n$$\n其中每个 $\\psi_{ka}$ 都是单位向量，且在第 $k$ 个粒子与另外两个粒子组成的二分划分下施密特秩至多为 $r$。这就是论文定义 1 在三粒子情形下的表述，因为每个 $\\sigma_k$ 在相应二分划分下的施密特数至多为 $r$。\n\n证明对每个正奇数 $d$ 和任意密度态 $\\rho$，猜想中的式 (V3) 与 (V4) 同时成立：\n$$\nW_d(\\rho)\\le3+\\frac{9D_{\\mathrm{GME}}(\\rho)}d,\n$$\n\n$$\nF_{\\mathrm{ghz}}(\\rho)\\ge\\frac{W_d(\\rho)-3}{9}.\n$$\n全称保真度不等式 (V4) 是猜想中的算符序不等式 (V5) 的密度态表述：\n$$\n\\mathcal W_d\\preceq9|\\mathrm{ghz}_{3,d}\\rangle\\langle\\mathrm{ghz}_{3,d}|+3I.\n$$",
+      "title": "Cobucci–Tavakoli 奇数维格林伯格–霍恩–蔡林格（GHZ）态十设置见证猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234417-99AA-CobucciTavakoliOddGHZTenSettingWitness",
+  "review_scope": {
+    "boundary_cases": "The paper reports checks for d=3, 5, …, 17. At d=1 the frozen convention retains nine labelled settings with equal phase, giving W=12, F=1 and D_GME=1. Composite odd d retain the original modulo constraint.",
+    "correspondence": {
+      "conclusion": "The target conjuncts state (V3) and (V4) with the original directions. Universal (V4) expresses (V5) in density-state form.",
+      "correspondence": "The formulas, quantifier order, inequality directions, coefficients, and declaration owner match after the target maps matrix trace and GHZ quadratic form to real expectations.",
+      "definitions": "The paper Definition 1 and Eq. (2) are checked against the finite three-cut Schmidt-rank ensembles, density-state carrier, witness, GHZ vector, and gmeDim definitions in the frozen Target.lean.",
+      "hypotheses": "Positive odd local d and every density matrix on the three-party space are quantified. The frozen manuscript explicitly extends the setting convention to d=1.",
+      "reviewer": "site-review-DZJssQCrAtF7OP4h5DtMhFOalJ7hAJLMKKBxuUHE7C0",
+      "scope": "The registered proof obligation comprises (V3) and (V4). The two language checks document the presentation, and the page 6 Discussion questions are recorded as independent coordinates.",
+      "source_statement": "SM V page 22 gives the setting labels (V1), witness (V2), inequalities (V3) and (V4), and comparison (V5). Definition 1 gives the GME dimension and equation (5) gives the GHZ vector."
+    },
+    "dependencies": "Target.lean imports Mathlib. The candidate Solution.lean pins b253d330cf4d798996da941c53ba792e34f46e40 in its first line, imports Target and the fixed module, and invokes the fixed result.",
+    "domains": "The paper uses finite complex local spaces with equal dimension d and density matrices; the target uses Fin d tensor products and a complex positive semidefinite trace-one carrier, while Odd d excludes zero.",
+    "nonvacuity": "Computational product projectors inhabit the density-state type for each positive d. Finite spectral ensembles give admissible decompositions at r=d.",
+    "preparer": "site-publication-7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
+    "reviewer": "site-review-DZJssQCrAtF7OP4h5DtMhFOalJ7hAJLMKKBxuUHE7C0",
+    "source_sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77",
+    "target_digest": "4dc882c3fdec5fef06c6d07e42dbea67183f1cb4655df085e85b7a3deaa21445"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriele Cobucci",
+      "Armin Tavakoli"
+    ],
+    "locator": "Supplementary Material V, “Three-partite witness for odd-dimensional GHZ states”, printed and PDF p. 22, Eqs. (V1)–(V5), especially the paragraph beginning “We have shown this explicitly for odd d ≤ 17 and conjecture it to hold for odd d in general.”",
+    "path": "README.md",
+    "prior_credit": "Cobucci and Tavakoli explicitly verify (V3)–(V5) through odd dimension 17 in SM V and conjecture the extension to every odd local dimension. TrureTuring records a proof of the general (V3) and (V4) claim at the cited fixed declaration. The universal density-state inequality (V4) expresses (V5) in expectation form.",
+    "revision": "7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
+    "sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77"
+  },
+  "source_digest": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77",
+  "sources": {
+    "README.md": {
+      "sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder Kronecker\n\n/-- A density state is a positive semidefinite complex matrix of trace one. -/\ndef CTOddGhz.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\n/-- The phase used in the quadratic-phase bases. -/\nnoncomputable def CTOddGhz.windowRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)\n\n/-- The outer product of a vector with its conjugate. -/\nnoncomputable def CTOddGhz.rankOneDensity {n : Type*} (v : n → ℂ) : Matrix n n ℂ :=\n  Matrix.vecMulVec v (star v)\n\n/-- The basis vector `|e_l^{(j)}⟩ = d^{-1/2} Σ_m ω^{m(l+jm)} |m⟩`. -/\nnoncomputable def CTOddGhz.basisVec (d j l : ℕ) : Fin d → ℂ :=\n  fun m => (1 / Real.sqrt d : ℂ) * CTOddGhz.windowRoot d ^ ((m : ℕ) * (l + j * (m : ℕ)))\n/-- The basis-index tuples `L`, Eq. (V1). -/\ndef CTOddGhz.tuples (d : ℕ) : List (ℕ × ℕ × ℕ) :=\n  [(0, 0, 0), (1, 1, d - 2), (d - 1, d - 1, 2), (0, 1, d - 1), (1, 0, d - 1),\n    (0, d - 1, 1), (1, d - 1, 0), (d - 1, 0, 1), (d - 1, 1, 0)]\n/-- The witness operator `𝒲_d`, Eq. (V2). -/\nnoncomputable def CTOddGhz.witness (d : ℕ) : Matrix (Fin d × Fin d × Fin d) (Fin d × Fin d × Fin d) ℂ :=\n  (3 : ℂ) • ∑ l : Fin d,\n      CTOddGhz.rankOneDensity (Pi.single l 1) ⊗ₖ (CTOddGhz.rankOneDensity (Pi.single l 1) ⊗ₖ CTOddGhz.rankOneDensity (Pi.single l 1)) +\n    ((CTOddGhz.tuples d).map fun j =>\n      ∑ l ∈ (Finset.univ : Finset (Fin d × Fin d × Fin d)).filter\n          (fun l => ((l.1 : ℕ) + (l.2.1 : ℕ) + (l.2.2 : ℕ)) % d = 0),\n        CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.1 l.1) ⊗ₖ\n          (CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.2.1 l.2.1) ⊗ₖ CTOddGhz.rankOneDensity (CTOddGhz.basisVec d j.2.2 l.2.2))).sum\n/-- The GHZ vector `ghz_{3,d} = d^{-1/2} Σ_i |i⟩^{⊗3}`, Eq. (5). -/\nnoncomputable def CTOddGhz.ghz (d : ℕ) : Fin d × Fin d × Fin d → ℂ :=\n  (1 / Real.sqrt d : ℂ) • ∑ i : Fin d, (Pi.single (i, i, i) 1 : Fin d × Fin d × Fin d → ℂ)\n/-- Schmidt rank across the bipartition that separates party `k` from the other two. -/\nnoncomputable def CTOddGhz.cutRank {d : ℕ} (k : Fin 3) (ψ : Fin d × Fin d × Fin d → ℂ) : ℕ :=\n  match k with\n  | ⟨0, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (i, j.1, j.2)).rank\n  | ⟨1, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (j.1, i, j.2)).rank\n  | ⟨_, _⟩ => (Matrix.of fun (i : Fin d) (j : Fin d × Fin d) => ψ (j.1, j.2, i)).rank\n/-- `σ` has Schmidt number at most `r` across bipartition `k`. -/\ndef CTOddGhz.SchmidtNumberLE {d : ℕ} (k : Fin 3) (r : ℕ)\n    (σ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ) (ψ : Fin m → Fin d × Fin d × Fin d → ℂ),\n    (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n    (∀ i, CTOddGhz.cutRank k (ψ i) ≤ r) ∧\n    CStarMatrix.ofMatrix.symm σ.1 = ∑ i, ((p i : ℝ) : ℂ) • Matrix.vecMulVec (ψ i) (star (ψ i))\n/-- A decomposition `ρ = Σ_{S|S̄} q_{S|S̄} σ_{S|S̄}` with every `r_{S|S̄} ≤ r`, Eq. (2). -/\ndef CTOddGhz.GMEDecomposable {d : ℕ} (r : ℕ) (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : Prop :=\n  ∃ (q : Fin 3 → ℝ) (σ : Fin 3 → CTOddGhz.DensityState (Fin d × Fin d × Fin d)),\n    (∀ k, 0 ≤ q k) ∧ ∑ k, q k = 1 ∧ (∀ k, CTOddGhz.SchmidtNumberLE k r (σ k)) ∧\n    CStarMatrix.ofMatrix.symm ρ.1 = ∑ k, ((q k : ℝ) : ℂ) • CStarMatrix.ofMatrix.symm (σ k).1\n/-- The GME-dimension `D_GME(ρ)`, Eq. (2). -/\nnoncomputable def CTOddGhz.gmeDim {d : ℕ} (ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d)) : ℕ :=\n  sInf {r | CTOddGhz.GMEDecomposable r ρ}\n/-- (V3) and (V4) for every odd local dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d → ∀ ρ : CTOddGhz.DensityState (Fin d × Fin d × Fin d),\n    (Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re ≤\n      3 + 9 * (CTOddGhz.gmeDim ρ : ℝ) / d ∧\n      (star (CTOddGhz.ghz d) ⬝ᵥ (CStarMatrix.ofMatrix.symm ρ.1 *ᵥ CTOddGhz.ghz d)).re ≥\n        ((Matrix.trace (CTOddGhz.witness d * CStarMatrix.ofMatrix.symm ρ.1)).re - 3) / 9\n",
+    "state": "preparing",
+    "target_digest": "4dc882c3fdec5fef06c6d07e42dbea67183f1cb4655df085e85b7a3deaa21445"
+  },
+  "target_id": "proposition"
+}
