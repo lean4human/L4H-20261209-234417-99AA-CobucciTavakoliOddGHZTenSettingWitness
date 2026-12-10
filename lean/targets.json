@@ -24,6 +24,30 @@
           "value": "该猜想以十种全局乘积测量设置给出保真度证书和真正三体施密特维数界，适用于所有正奇数局部维数，包括合数维数。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper reports checks for d=3, 5, …, 17. At d=1 the frozen convention retains nine labelled settings with equal phase, giving W=12, F=1 and D_GME=1. Composite odd d retain the original modulo constraint.",
+        "correspondence": {
+          "conclusion": "The target conjuncts state (V3) and (V4) with the original directions. Universal (V4) expresses (V5) in density-state form.",
+          "correspondence": "The formulas, quantifier order, inequality directions, coefficients, and declaration owner match after the target maps matrix trace and GHZ quadratic form to real expectations.",
+          "definitions": "The paper Definition 1 and Eq. (2) are checked against the finite three-cut Schmidt-rank ensembles, density-state carrier, witness, GHZ vector, and gmeDim definitions in the frozen Target.lean.",
+          "hypotheses": "Positive odd local d and every density matrix on the three-party space are quantified. The frozen manuscript explicitly extends the setting convention to d=1.",
+          "reviewer": "site-review-DZJssQCrAtF7OP4h5DtMhFOalJ7hAJLMKKBxuUHE7C0",
+          "scope": "The registered proof obligation comprises (V3) and (V4). The two language checks document the presentation, and the page 6 Discussion questions are recorded as independent coordinates.",
+          "source_statement": "SM V page 22 gives the setting labels (V1), witness (V2), inequalities (V3) and (V4), and comparison (V5). Definition 1 gives the GME dimension and equation (5) gives the GHZ vector."
+        },
+        "dependencies": "Target.lean imports Mathlib. The candidate Solution.lean pins b253d330cf4d798996da941c53ba792e34f46e40 in its first line, imports Target and the fixed module, and invokes the fixed result.",
+        "domains": "The paper uses finite complex local spaces with equal dimension d and density matrices; the target uses Fin d tensor products and a complex positive semidefinite trace-one carrier, while Odd d excludes zero.",
+        "evidence": {
+          "audit_sha256": "f9bbd9f25ca2c4102a06514f2b27ceec3ebf47e703029d219e12671f5f1e54ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "944531c1f291971d8308090b79c3e676144d3bd0ffec2a8e35fcdf933c7aae9e"
+        },
+        "nonvacuity": "Computational product projectors inhabit the density-state type for each positive d. Finite spectral ensembles give admissible decompositions at r=d.",
+        "preparer": "site-publication-7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
+        "reviewer": "site-review-DZJssQCrAtF7OP4h5DtMhFOalJ7hAJLMKKBxuUHE7C0",
+        "source_sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77",
+        "target_digest": "4dc882c3fdec5fef06c6d07e42dbea67183f1cb4655df085e85b7a3deaa21445"
+      },
       "source": {
         "authors": [
           "Gabriele Cobucci",
@@ -35,7 +59,7 @@
         "revision": "7c0cfed38dc8a4b9600fd99f38761ac8b7f5f742",
         "sha256": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4dc882c3fdec5fef06c6d07e42dbea67183f1cb4655df085e85b7a3deaa21445"
     }
   }

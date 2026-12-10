@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d>=3 every source tuple is represented as an ordinary natural triple; at d=1 the README records the explicit zero convention and the same phase for every integer label.",
+      "clause": "V1-basis-tuples",
+      "conclusion": "The target witness receives precisely the source basis vectors and tuple labels, with no missing or reordered source entry.",
+      "definitions": "The d-normalized basis coefficient is ω raised to m(l+jm) divided by √d. The list preserves each of the nine triples printed in (V1), in order.",
+      "dependencies": "Paper lines 1731–1739, README lines 5–17 and Target lines 10–12 and 18–24 locate the exact basis phase and tuples.",
+      "hypotheses": "The paper’s odd local dimension supplies the phase construction; the frozen d=1 convention resolves natural subtraction and preserves the nine labels for the degenerate extension.",
+      "nonvacuity": "For positive d there are d coefficients of modulus 1/√d in every basis vector, so each vector has unit norm. The list contains nine entries.",
+      "quantifiers": "The basis indices j and l range over natural labels before being evaluated on Fin d coordinates, and the tuple list is consumed once for each of its nine entries.",
+      "scope_and_credit": "Cobucci and Tavakoli provide the quadratic phase and the nine labelled settings. The frozen manuscript explicitly supplies the one-dimensional convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=1 the computational term contributes 3 and each labelled setting contributes 1. The zero triple satisfies the modular constraint for every positive d.",
+      "clause": "V2-witness",
+      "conclusion": "The witness expectation is the real part of tr(W_d rho), preserving the paper’s W_d = tr(W_d rho) quantity and its direction in both inequalities.",
+      "definitions": "The target uses three times the computational rank-one projector sum and tensor products of the three quadratic-phase rank-one projectors, exactly as Eq. (V2).",
+      "dependencies": "Paper lines 1741–1750, README lines 17–25 and Target lines 14–16 and 25–33 locate the coefficient, tensor products, and modular outcome filter.",
+      "hypotheses": "The operator uses the same equal-dimensional three-party space and modulo condition in all positive odd dimensions. This includes odd composite dimensions.",
+      "nonvacuity": "Each computational term is a projector onto a nonzero product vector. The paper gives witness expectation 12 on the normalized GHZ state.",
+      "quantifiers": "The computational term sums l from 0 through d-1, and each V1 tuple sums all l1,l2,l3 in range with their sum congruent to zero modulo d.",
+      "scope_and_credit": "The witness formula is credited to Cobucci and Tavakoli’s SM V Eq. (V2), while the all-odd proof is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=1 the normalized GHZ sum has one term. For every positive d its square-root denominator is nonzero.",
+      "clause": "ghz-fidelity-expectation",
+      "conclusion": "The real part in Lean agrees with the real-valued source quantities by Hermiticity and cyclicity of the trace.",
+      "definitions": "The normalized GHZ vector sums over the d triple-diagonal basis vectors. Fidelity is its matrix quadratic form, and W_d is the product trace.",
+      "dependencies": "Paper lines 162, 240–248 and 1749–1750, README lines 26–37 and Target lines 34–36 and 59–64 locate the normalization and expectations.",
+      "hypotheses": "The state is positive semidefinite of trace one. The witness is Hermitian as a real weighted sum of rank-one Hermitian projectors.",
+      "nonvacuity": "The normalized GHZ projector is an admissible state with fidelity one and the paper reports its witness value as twelve.",
+      "quantifiers": "For each positive odd d, the GHZ normalization sums over every l in Fin d. The two expectations use the shared arbitrary density state ρ.",
+      "scope_and_credit": "The GHZ vector is the three-party specialization of Cobucci and Tavakoli’s equation (5). The frozen Lean expresses the two expectation values in matrix form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero q weights are permitted. A cut with zero weight can use a product state, and an empty pure-state ensemble cannot have total weight one.",
+      "clause": "definition-one-gme",
+      "conclusion": "The sum of the three q-weighted σ states equals ρ. The least admissible r equals the minimum of the maximum cut Schmidt number in Definition 1.",
+      "definitions": "cutRank is the coefficient-matrix rank for each singleton-party cut, SchmidtNumberLE encodes the unit-vector ensemble, and gmeDim is the least natural admissible r.",
+      "dependencies": "Paper lines 147–186, README lines 38–47 and Target lines 37–57 locate equation (1), Definition 1 and equation (2).",
+      "hypotheses": "Each sigma is a density state and each pure vector has Schmidt rank at most r across its assigned cut, matching the paper’s Schmidt-number condition.",
+      "nonvacuity": "Finite spectral ensembles are admissible at r=d since the singleton side of each cut has dimension d. The fixed declaration file proves gmeDim_mem.",
+      "quantifiers": "The target uses three cut choices, nonnegative q weights summing to one, and finite pure-state ensembles with nonnegative p weights summing to one.",
+      "scope_and_credit": "The definition remains the paper’s GME-dimension, with the target’s explicit finite matrix representation and the upstream declaration as formal implementation credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper checks d=3, 5, …, 17. The frozen theorem includes composite odd d and the d=1 extension, where the two sides are both 12.",
+      "clause": "V3-dimension-bound",
+      "conclusion": "The target states W_d(rho) <= 3 + 9 D_GME(rho)/d with the exact coefficient and upper-bound direction of Eq. (V3).",
+      "definitions": "D_GME is the target’s gmeDim and W_d is the target witness trace, so the symbols have the same owners as the frozen formulas.",
+      "dependencies": "Paper.txt lines 1749–1754, Target.lean lines 60–63, and fixed declaration D5.S3.Quantum.Entanglement.GHZ.OddGhzTenSettingWitness.result line 890 align directly.",
+      "hypotheses": "The only hypotheses are the equal odd local dimension and density-state conditions recorded in the source and assumptions field.",
+      "nonvacuity": "The fixed declaration’s result theorem proves the first conjunct through the witness density bound and gmeDim fidelity bound.",
+      "quantifiers": "The universal binders range over every odd natural d and every density state on the corresponding three-party space.",
+      "scope_and_credit": "Cobucci and Tavakoli state (V3) as part of the all-odd conjecture. The fixed TrureTuring result proves the universal bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=1 both sides are one. The source’s calculations for d=3, 5, …, 17 support the stated conjecture over odd dimensions.",
+      "clause": "V4-fidelity-bound",
+      "conclusion": "The target gives F_ghz(ρ)≥(W_d(ρ)−3)/9 with the lower-bound direction and grouping of (V4).",
+      "definitions": "The target’s GHZ quadratic form is the density-state fidelity, and the witness trace is the same W_d used in V3 and V4.",
+      "dependencies": "Paper.txt lines 1755–1767 and Target.lean lines 63–64 are paired with the frozen README V5 display and upstream declaration at the recorded revision.",
+      "hypotheses": "The shared assumptions are three equal local dimensions, odd d and a positive semidefinite trace-one state.",
+      "nonvacuity": "The bound applies, for example, to the normalized GHZ projector, which is a trace-one positive semidefinite state at every positive d.",
+      "quantifiers": "The second conjunct is universal over the same odd d and arbitrary density-state ρ binders as the first conjunct.",
+      "scope_and_credit": "Cobucci and Tavakoli give (V4). The fixed TrureTuring result proves its universal form as the second conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper explicitly checks d=3, 5, …, 17. The difference operator is zero in dimension one under the frozen nine-label convention.",
+      "clause": "V5-operator-comparison",
+      "conclusion": "The frozen README displays (V5). The second Lean conjunct expresses its density-state equivalent with a fidelity lower bound.",
+      "definitions": "The Hermitian difference is 9 times the GHZ projector plus 3 times the identity minus the witness operator. Positive semidefiniteness gives (V5).",
+      "dependencies": "Paper lines 1759–1767 and README lines 57–60 give (V5). Target lines 59–64 give the expectation form and the fixed lines 837–853 give the quadratic-form comparison.",
+      "hypotheses": "Trace one accounts for the constant 3. Testing unit-vector projectors in the reverse direction recovers nonnegativity of every quadratic form.",
+      "nonvacuity": "Every unit-vector projector is an admitted density state. Such states suffice to test the operator order.",
+      "quantifiers": "For each odd d, the operator comparison corresponds to (V4) quantified over all density matrices on the three-party space.",
+      "scope_and_credit": "The operator comparison is due to Cobucci and Tavakoli. The fixed upstream result proves the density-state formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inline d=1 and d−2 tokens preserve the published one-dimensional convention. The aligned displays preserve the TeX row separators.",
+      "clause": "katex-en",
+      "conclusion": "The decoded English statement has 22 formulas and the assumptions have 7. All match the saved KaTeX 0.19.1 formula strings and modes, with empty warnings.",
+      "definitions": "The assumption formulas give the phase, computational basis, threefold tensor space, positivity and trace normalization. The statement gives the witness and both bounds.",
+      "dependencies": "The saved publication response and formula-render-0899.json provide the language evidence. README line 68 and Target lines 6–12 anchor the displayed assumptions.",
+      "hypotheses": "The prose explicitly permits odd composite dimensions and the labelled settings keep their multiplicities.",
+      "nonvacuity": "The English fields from the archived response match the original publication request and the frozen README blocks.",
+      "quantifiers": "The English statement and assumptions bind all positive odd d and all density matrices on the common three-party space.",
+      "scope_and_credit": "This row covers the English presentation of the authors’ definitions and inequalities and the correspondence of its hypotheses to the Lean carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese prose preserves the one-dimensional interpretation of d−2. Each delimited formula is verbatim in the English frozen README as well.",
+      "clause": "katex-zh",
+      "conclusion": "The decoded Chinese statement has 22 formulas and the assumptions have 7. All match the saved KaTeX 0.19.1 formula strings and modes, with empty warnings.",
+      "definitions": "The Chinese formulas preserve the GME decomposition, the weights and ranks, the GHZ quadratic form, the witness trace and every bound.",
+      "dependencies": "The archived Chinese translation and formula-render-0899.json supply the language evidence. README lines 38–60 and Target lines 51–64 anchor the mathematical content.",
+      "hypotheses": "The assumption text includes positive odd d, arbitrary positive semidefinite trace-one states, the tensor space and the phase root.",
+      "nonvacuity": "The Chinese fields in the archived response match the original submission, and all formula tokens agree with their English counterparts.",
+      "quantifiers": "The Chinese statement says every positive odd d and any density state ρ, matching the universal binders in the frozen target.",
+      "scope_and_credit": "This row covers the Chinese presentation of the same Cobucci–Tavakoli conjecture and its Lean correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The discussion of alternative characterization methods on pages 6–7 is a broader research direction. The d=1 convention concerns the SM V witness.",
+      "clause": "independent-open-questions",
+      "conclusion": "The scope of the frozen theorem is the conjunction (V3) and (V4). The three independently locatable Discussion questions have separate coordinates in the evidence.",
+      "definitions": "The witness uses the three-cut GME dimension. The separate Discussion questions concern noise tolerance, diverging noise and strongly entangled state classes.",
+      "dependencies": "Paper lines 417–428 and 1750–1759 distinguish the source locations. README lines 49–56 and Target lines 58–64 anchor the frozen obligation.",
+      "hypotheses": "The witness inequalities apply to arbitrary density states. The Discussion questions would involve choices of state families, noise sequences or criteria for comparing classes.",
+      "nonvacuity": "The three distinct formulations appear in paper lines 417–424 of the right column, with surrounding discussion through line 428.",
+      "quantifiers": "The frozen statement binds odd d and all density states for the stated three-party witness and fidelity inequalities.",
+      "scope_and_credit": "Cobucci and Tavakoli ask the Discussion questions. The fixed TrureTuring result directly addresses the two inequalities in SM V.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "944531c1f291971d8308090b79c3e676144d3bd0ffec2a8e35fcdf933c7aae9e",
+  "repository": "lean4human/L4H-20261209-234417-99AA-CobucciTavakoliOddGHZTenSettingWitness",
+  "reviewer_operation": "site-review-DZJssQCrAtF7OP4h5DtMhFOalJ7hAJLMKKBxuUHE7C0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The ten aligned rows account for the setting labels and quadratic phase (V1), the witness operator (V2), the GHZ vector, trace and fidelity, the three-cut specialization of Definition 1, both odd-dimensional inequalities (V3) and (V4), and the operator meaning of (V5). The bilingual formula rows document the two published presentations. The final scope row anchors the complete formal obligation and locates the separate Discussion questions. The d=1 extension is recorded explicitly.",
+  "source_digest": "5d00d9eea5de47b359d45c3a6655f9627119f47def50e7504e41e331447b9d77",
+  "target_id": "proposition"
+}
